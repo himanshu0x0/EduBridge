@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – EduBridge</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="dash-body">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <a href="index.html" class="logo logo-dark">🎓 Edu<strong>Bridge</strong></a>
+      <button class="sidebar-close" id="sidebarClose">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="resources.html" class="nav-item">
+        <span class="nav-icon">📚</span> Resources
+      </a>
+      <a href="upload.html" class="nav-item">
+        <span class="nav-icon">⬆️</span> Upload
+      </a>
+      <a href="profile.html" class="nav-item">
+        <span class="nav-icon">👤</span> Profile
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-ghost btn-sm" onclick="handleLogout()">🚪 Log Out</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="dash-main">
+    <!-- Top Bar -->
+    <header class="dash-topbar">
+      <button class="hamburger" id="sidebarToggle">☰</button>
+      <div class="topbar-right">
+        <span class="topbar-greeting" id="greetingText">Good morning 👋</span>
+        <a href="profile.html" class="avatar" id="userAvatar">R</a>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="dash-content">
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <div>
+          <h1 id="welcomeTitle">Welcome back, <span id="userName">Student</span>!</h1>
+          <p>Here's your learning snapshot for today.</p>
+        </div>
+        <a href="resources.html" class="btn-primary">Browse Resources →</a>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon">📥</div>
+          <div class="stat-info">
+            <span class="stat-value" id="downloadCount">0</span>
+            <span class="stat-name">Downloads</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔖</div>
+          <div class="stat-info">
+            <span class="stat-value" id="bookmarkCount">0</span>
+            <span class="stat-name">Bookmarks</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⬆️</div>
+          <div class="stat-info">
+            <span class="stat-value" id="uploadCount">0</span>
+            <span class="stat-name">Uploads</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-info">
+            <span class="stat-value" id="streakCount">1</span>
+            <span class="stat-name">Day Streak</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Column: Recent + Bookmarks -->
+      <div class="dash-two-col">
+        <!-- Recent Activity -->
+        <div class="dash-card">
+          <div class="card-header">
+            <h2>Recent Activity</h2>
+            <a href="resources.html" class="link-sm">View all →</a>
+          </div>
+          <div id="recentActivity">
+            <div class="empty-state">
+              <span>📖</span>
+              <p>No activity yet. <a href="resources.html">Browse resources</a> to get started.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bookmarks -->
+        <div class="dash-card">
+          <div class="card-header">
+            <h2>My Bookmarks</h2>
+            <button class="link-sm" onclick="clearBookmarks()">Clear all</button>
+          </div>
+          <div id="bookmarksList">
+            <div class="empty-state">
+              <span>🔖</span>
+              <p>No bookmarks yet. Save resources while browsing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommended Resources -->
+      <div class="dash-card mt-20">
+        <div class="card-header">
+          <h2>Recommended for You</h2>
+          <a href="resources.html" class="link-sm">See all →</a>
+        </div>
+        <div class="recommended-grid" id="recommendedGrid">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- SDG Info Card -->
+      <div class="sdg-info-card">
+        <div class="sdg-info-text">
+          <span class="eyebrow">Why EduBridge Exists</span>
+          <h3>SDG Goal 4: Quality Education</h3>
+          <p>Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all. EduBridge directly addresses this goal by making free, structured learning materials available to every student, everywhere.</p>
+        </div>
+        <div class="sdg-badge-med">4</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

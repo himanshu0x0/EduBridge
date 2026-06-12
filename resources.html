@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources – EduBridge</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="dash-body">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <a href="index.html" class="logo logo-dark">🎓 Edu<strong>Bridge</strong></a>
+      <button class="sidebar-close" id="sidebarClose">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="resources.html" class="nav-item active">
+        <span class="nav-icon">📚</span> Resources
+      </a>
+      <a href="upload.html" class="nav-item">
+        <span class="nav-icon">⬆️</span> Upload
+      </a>
+      <a href="profile.html" class="nav-item">
+        <span class="nav-icon">👤</span> Profile
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-ghost btn-sm" onclick="handleLogout()">🚪 Log Out</button>
+    </div>
+  </aside>
+
+  <div class="dash-main">
+    <header class="dash-topbar">
+      <button class="hamburger" id="sidebarToggle">☰</button>
+      <div class="topbar-right">
+        <a href="upload.html" class="btn-primary btn-sm">+ Upload</a>
+        <a href="profile.html" class="avatar" id="userAvatar">R</a>
+      </div>
+    </header>
+
+    <div class="dash-content">
+      <div class="page-header">
+        <h1>Browse Resources</h1>
+        <p>5,000+ free materials across all subjects and grades</p>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="search-filter-bar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search by title, subject, keyword…" oninput="filterResources()" />
+        </div>
+        <div class="filter-row">
+          <select id="subjectFilter" onchange="filterResources()">
+            <option value="">All Subjects</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="Programming">Programming</option>
+            <option value="English">English</option>
+            <option value="History">History</option>
+            <option value="Geography">Geography</option>
+          </select>
+          <select id="typeFilter" onchange="filterResources()">
+            <option value="">All Types</option>
+            <option value="PDF">PDF</option>
+            <option value="Video">Video</option>
+            <option value="Notes">Notes</option>
+            <option value="Practice">Practice Paper</option>
+          </select>
+          <select id="gradeFilter" onchange="filterResources()">
+            <option value="">All Grades</option>
+            <option value="6-8">Grade 6-8</option>
+            <option value="9-10">Grade 9-10</option>
+            <option value="11-12">Grade 11-12</option>
+            <option value="UG">Undergraduate</option>
+          </select>
+          <button class="btn-ghost btn-sm" onclick="clearFilters()">Clear</button>
+        </div>
+      </div>
+
+      <!-- Results Info -->
+      <div class="results-info">
+        <span id="resultsCount">Showing all resources</span>
+        <div class="view-toggle">
+          <button id="gridViewBtn" class="view-btn active" onclick="setView('grid')" title="Grid view">⊞</button>
+          <button id="listViewBtn" class="view-btn" onclick="setView('list')" title="List view">☰</button>
+        </div>
+      </div>
+
+      <!-- Resource Cards -->
+      <div class="resources-grid" id="resourcesGrid">
+        <!-- Filled by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-search" id="emptySearch" style="display:none;">
+        <span>🔍</span>
+        <h3>No resources found</h3>
+        <p>Try a different keyword or remove some filters.</p>
+        <button class="btn-primary" onclick="clearFilters()">Clear Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resource Modal -->
+  <div class="modal-overlay" id="resourceModal" style="display:none;">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/resources.js"></script>
+</body>
+</html>

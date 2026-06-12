@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – EduBridge</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-container">
+    <!-- Left Panel -->
+    <div class="auth-panel-left">
+      <a href="index.html" class="logo logo-light">🎓 Edu<strong>Bridge</strong></a>
+      <div class="auth-panel-content">
+        <div class="sdg-pill">🌍 Free. Forever. For Everyone.</div>
+        <h2>Join 50,000 students learning for free with EduBridge.</h2>
+        <ul class="auth-benefits">
+          <li>✅ Access 5,000+ free study materials</li>
+          <li>✅ Upload and share your own notes</li>
+          <li>✅ Track progress on your dashboard</li>
+          <li>✅ No credit card required</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right Panel: Form -->
+    <div class="auth-panel-right">
+      <div class="auth-form-box">
+        <h1>Create your account</h1>
+        <p class="auth-sub">Start learning for free in under a minute</p>
+
+        <div class="alert alert-error" id="registerError" style="display:none;"></div>
+        <div class="alert alert-success" id="registerSuccess" style="display:none;"></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" placeholder="Riya" />
+            <span class="field-error" id="firstNameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" placeholder="Sharma" />
+            <span class="field-error" id="lastNameError"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" />
+          <span class="field-error" id="regEmailError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="grade">Grade / Level</label>
+          <select id="grade">
+            <option value="">Select your grade</option>
+            <option value="6">Grade 6</option>
+            <option value="7">Grade 7</option>
+            <option value="8">Grade 8</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+            <option value="ug">Undergraduate</option>
+            <option value="pg">Postgraduate</option>
+            <option value="educator">Educator / Teacher</option>
+          </select>
+          <span class="field-error" id="gradeError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <div class="input-icon-wrap">
+            <input type="password" id="regPassword" placeholder="At least 6 characters" />
+            <button type="button" class="toggle-pass" id="toggleRegPass" aria-label="Show">👁</button>
+          </div>
+          <div class="password-strength" id="passStrength" style="display:none;">
+            <div class="strength-bar"><div id="strengthFill"></div></div>
+            <span id="strengthLabel"></span>
+          </div>
+          <span class="field-error" id="regPasswordError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Repeat your password" />
+          <span class="field-error" id="confirmPasswordError"></span>
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="agreeTerms" />
+          <label for="agreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+        </div>
+        <span class="field-error" id="termsError"></span>
+
+        <button class="btn-primary btn-full" onclick="handleRegister()">Create Free Account</button>
+
+        <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

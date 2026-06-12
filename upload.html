@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Resource – EduBridge</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="dash-body">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <a href="index.html" class="logo logo-dark">🎓 Edu<strong>Bridge</strong></a>
+      <button class="sidebar-close" id="sidebarClose">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+      <a href="resources.html" class="nav-item"><span class="nav-icon">📚</span> Resources</a>
+      <a href="upload.html" class="nav-item active"><span class="nav-icon">⬆️</span> Upload</a>
+      <a href="profile.html" class="nav-item"><span class="nav-icon">👤</span> Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-ghost btn-sm" onclick="handleLogout()">🚪 Log Out</button>
+    </div>
+  </aside>
+
+  <div class="dash-main">
+    <header class="dash-topbar">
+      <button class="hamburger" id="sidebarToggle">☰</button>
+      <div class="topbar-right">
+        <a href="profile.html" class="avatar" id="userAvatar">R</a>
+      </div>
+    </header>
+
+    <div class="dash-content">
+      <div class="page-header">
+        <h1>Upload a Resource</h1>
+        <p>Share your notes and materials with thousands of students worldwide.</p>
+      </div>
+
+      <div class="upload-layout">
+        <!-- Upload Form -->
+        <div class="dash-card upload-form-card">
+          <div class="alert alert-success" id="uploadSuccess" style="display:none;">
+            ✅ Resource uploaded successfully! It will appear in the library after review.
+          </div>
+          <div class="alert alert-error" id="uploadError" style="display:none;"></div>
+
+          <!-- Drag & Drop Zone -->
+          <div class="dropzone" id="dropzone">
+            <div class="dropzone-inner" id="dropzoneInner">
+              <div class="drop-icon">📁</div>
+              <p><strong>Drag & drop your file here</strong></p>
+              <p class="drop-sub">or click to browse</p>
+              <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.mp4" style="display:none;" onchange="handleFileSelect(event)" />
+              <button class="btn-outline" onclick="document.getElementById('fileInput').click()">Browse File</button>
+              <p class="drop-hint">PDF, DOC, PPT, TXT, MP4 — max 50MB</p>
+            </div>
+            <div class="file-preview" id="filePreview" style="display:none;">
+              <div class="file-preview-info">
+                <span class="file-icon" id="fileIcon">📄</span>
+                <div>
+                  <strong id="fileName">filename.pdf</strong>
+                  <span id="fileSize">2.4 MB</span>
+                </div>
+              </div>
+              <button class="btn-ghost btn-sm" onclick="removeFile()">Remove</button>
+            </div>
+          </div>
+
+          <!-- Metadata Fields -->
+          <div class="upload-fields">
+            <div class="form-group">
+              <label for="resTitle">Resource Title *</label>
+              <input type="text" id="resTitle" placeholder="e.g. Class 10 Mathematics Chapter 5 Notes" />
+              <span class="field-error" id="resTitleError"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="resSubject">Subject *</label>
+                <select id="resSubject">
+                  <option value="">Select subject</option>
+                  <option>Mathematics</option>
+                  <option>Science</option>
+                  <option>Programming</option>
+                  <option>English</option>
+                  <option>History</option>
+                  <option>Geography</option>
+                  <option>Physics</option>
+                  <option>Chemistry</option>
+                  <option>Biology</option>
+                  <option>Other</option>
+                </select>
+                <span class="field-error" id="resSubjectError"></span>
+              </div>
+              <div class="form-group">
+                <label for="resGrade">Grade / Level *</label>
+                <select id="resGrade">
+                  <option value="">Select grade</option>
+                  <option value="6-8">Grade 6-8</option>
+                  <option value="9-10">Grade 9-10</option>
+                  <option value="11-12">Grade 11-12</option>
+                  <option value="UG">Undergraduate</option>
+                  <option value="All">All Levels</option>
+                </select>
+                <span class="field-error" id="resGradeError"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="resType">Resource Type *</label>
+              <select id="resType">
+                <option value="">Select type</option>
+                <option value="PDF">PDF Document</option>
+                <option value="Notes">Notes</option>
+                <option value="Practice">Practice Paper</option>
+                <option value="Video">Video</option>
+                <option value="Presentation">Presentation</option>
+              </select>
+              <span class="field-error" id="resTypeError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="resDescription">Description</label>
+              <textarea id="resDescription" rows="3" placeholder="Brief description of the content and what students will learn…"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="resTags">Tags (comma-separated)</label>
+              <input type="text" id="resTags" placeholder="algebra, equations, class 10" />
+            </div>
+
+            <button class="btn-primary btn-full" onclick="handleUpload()">Upload Resource</button>
+          </div>
+        </div>
+
+        <!-- Upload Guidelines -->
+        <div class="upload-sidebar">
+          <div class="dash-card">
+            <h3>📋 Upload Guidelines</h3>
+            <ul class="guidelines-list">
+              <li>✅ Only upload original or freely licensed content</li>
+              <li>✅ Ensure material is accurate and useful</li>
+              <li>✅ Add a clear, descriptive title</li>
+              <li>✅ Tag correctly for easy discovery</li>
+              <li>❌ No copyrighted material without permission</li>
+              <li>❌ No spam or irrelevant content</li>
+            </ul>
+          </div>
+          <div class="dash-card mt-20">
+            <h3>📊 Your Upload Stats</h3>
+            <div class="upload-stats">
+              <div><strong id="myUploads">0</strong><span>Uploads</span></div>
+              <div><strong id="myDownloads">0</strong><span>Total Downloads</span></div>
+              <div><strong id="myPoints">0</strong><span>Points Earned</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Drag and drop
+    const dropzone = document.getElementById('dropzone');
+    dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+    dropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropzone.classList.remove('drag-over');
+      const files = e.dataTransfer.files;
+      if (files.length) handleFileSelect({ target: { files } });
+    });
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const maxSize = 50 * 1024 * 1024;
+      if (file.size > maxSize) { alert('File too large. Maximum size is 50MB.'); return; }
+      document.getElementById('fileName').textContent = file.name;
+      document.getElementById('fileSize').textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+      const ext = file.name.split('.').pop().toLowerCase();
+      const icons = { pdf: '📕', doc: '📘', docx: '📘', ppt: '📙', pptx: '📙', mp4: '🎬', txt: '📄' };
+      document.getElementById('fileIcon').textContent = icons[ext] || '📄';
+      document.getElementById('dropzoneInner').style.display = 'none';
+      document.getElementById('filePreview').style.display = 'flex';
+    }
+
+    function removeFile() {
+      document.getElementById('fileInput').value = '';
+      document.getElementById('dropzoneInner').style.display = 'flex';
+      document.getElementById('filePreview').style.display = 'none';
+    }
+
+    function handleUpload() {
+      const title = document.getElementById('resTitle').value.trim();
+      const subject = document.getElementById('resSubject').value;
+      const grade = document.getElementById('resGrade').value;
+      const type = document.getElementById('resType').value;
+      let valid = true;
+
+      ['resTitleError','resSubjectError','resGradeError','resTypeError'].forEach(id => document.getElementById(id).textContent = '');
+
+      if (!title) { document.getElementById('resTitleError').textContent = 'Title is required'; valid = false; }
+      if (!subject) { document.getElementById('resSubjectError').textContent = 'Subject is required'; valid = false; }
+      if (!grade) { document.getElementById('resGradeError').textContent = 'Grade is required'; valid = false; }
+      if (!type) { document.getElementById('resTypeError').textContent = 'Type is required'; valid = false; }
+      if (!valid) return;
+
+      const resources = JSON.parse(localStorage.getItem('uploadedResources') || '[]');
+      const newResource = {
+        id: Date.now(),
+        title, subject, grade, type,
+        description: document.getElementById('resDescription').value,
+        tags: document.getElementById('resTags').value,
+        uploadedBy: JSON.parse(localStorage.getItem('currentUser') || '{}').name || 'Anonymous',
+        uploadDate: new Date().toLocaleDateString(),
+        downloads: 0, bookmarks: 0
+      };
+      resources.push(newResource);
+      localStorage.setItem('uploadedResources', JSON.stringify(resources));
+
+      const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+      user.uploads = (user.uploads || 0) + 1;
+      localStorage.setItem('currentUser', JSON.stringify(user));
+
+      document.getElementById('uploadSuccess').style.display = 'block';
+      document.getElementById('myUploads').textContent = user.uploads;
+      setTimeout(() => document.getElementById('uploadSuccess').style.display = 'none', 4000);
+
+      // Reset form
+      document.getElementById('resTitle').value = '';
+      document.getElementById('resSubject').value = '';
+      document.getElementById('resGrade').value = '';
+      document.getElementById('resType').value = '';
+      document.getElementById('resDescription').value = '';
+      document.getElementById('resTags').value = '';
+      removeFile();
+    }
+
+    // Load user stats
+    window.addEventListener('DOMContentLoaded', () => {
+      const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+      if (user.name) {
+        document.getElementById('myUploads').textContent = user.uploads || 0;
+        document.getElementById('myDownloads').textContent = user.downloads || 0;
+        document.getElementById('myPoints').textContent = ((user.uploads || 0) * 10) + ((user.downloads || 0) * 2);
+        document.getElementById('userAvatar').textContent = user.name.charAt(0).toUpperCase();
+      }
+    });
+  </script>
+</body>
+</html>
